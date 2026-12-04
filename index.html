@@ -11,8 +11,11 @@
     header { padding: 12px 18px; background: #181c23; border-bottom: 1px solid #2a303c; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     header h1 { font-size: 1rem; font-weight: 600; }
     header p { font-size: 0.82rem; color: #9ca3af; }
-    .view-toggle { display: flex; gap: 8px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .view-toggle, .audio-jumps { display: flex; gap: 6px; flex-wrap: wrap; }
     .view-toggle button.active { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
+    .audio-jumps button { background: #1b2838; border-color: #2c4c70; color: #bfdbfe; font-size: 0.8rem; padding: 7px 10px; }
+    .audio-jumps button:hover { background: #24364d; }
     .main { display: flex; flex: 1; min-height: 0; }
     #map { flex: 1.25; min-height: 280px; }
     .panel { flex: 1; max-width: 520px; overflow-y: auto; padding: 20px; background: #151920; border-left: 1px solid #2a303c; display: flex; flex-direction: column; gap: 14px; }
@@ -20,6 +23,12 @@
     .panel h2 { font-size: 1.35rem; line-height: 1.25; }
     .panel img, .panel video { width: 100%; max-height: 260px; object-fit: cover; border-radius: 10px; background: #0d0f13; }
     .panel p { font-size: 0.96rem; line-height: 1.55; color: #e5e7eb; }
+    .listen-cue { font-size: 0.88rem; color: #fde68a; background: rgba(245, 158, 11, 0.12); border-left: 3px solid #f59e0b; padding: 9px 12px; border-radius: 6px; line-height: 1.45; }
+    .contrast-box { font-size: 0.86rem; color: #dbeafe; background: rgba(59, 130, 246, 0.1); border-left: 3px solid #60a5fa; padding: 9px 12px; border-radius: 6px; line-height: 1.45; }
+    .cut-note { font-size: 0.83rem; color: #cbd5e1; background: #1b2029; padding: 9px 12px; border-radius: 8px; line-height: 1.45; }
+    .tour-link { font-size: 0.84rem; }
+    .tour-link a { color: #93c5fd; text-decoration: none; }
+    .tour-link a:hover { text-decoration: underline; }
     .meta { font-size: 0.8rem; color: #9ca3af; background: #1d232d; padding: 10px 12px; border-radius: 8px; line-height: 1.45; }
     .audio-box { background: #1d232d; padding: 12px; border-radius: 8px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 8px; }
     .audio-box a { color: #93c5fd; word-break: break-all; }
@@ -90,9 +99,16 @@
       <h1>One Day Between Home and Hanoi: An International Student at VinUni</h1>
       <p>Click pins or use Next/Previous to follow one day across campus.</p>
     </div>
-    <div class="view-toggle" role="tablist" aria-label="View switcher">
-      <button id="btnMapView" class="active" onclick="switchView('map')">Map View</button>
-      <button id="btnTourView" onclick="switchView('tour')">VinUni 360° Tour</button>
+    <div class="controls">
+      <div class="audio-jumps" aria-label="Jump to audio stops">
+        <button onclick="jumpToStop(2)">Audio: Stop 3</button>
+        <button onclick="jumpToStop(4)">Audio: Stop 5</button>
+        <button onclick="jumpToStop(6)">Audio: Stop 7</button>
+      </div>
+      <div class="view-toggle" role="tablist" aria-label="View switcher">
+        <button id="btnMapView" class="active" onclick="switchView('map')">Map View</button>
+        <button id="btnTourView" onclick="switchView('tour')">VinUni 360° Tour</button>
+      </div>
     </div>
   </header>
 
@@ -129,6 +145,10 @@
         mediaType: "image",
         mediaSrc: "media/IMG_7134.jpg",
         text: "A day at VinUni starts in the dorms. Living away from home means starting the morning in a shared room and building new daily habits before classes begin.",
+        contrast: "Expected a hectic morning rush right away, but the room feels quiet and personal before stepping out.",
+        cutNote: "Kept one room angle rather than multiple dorm shots so the story stays focused and 'mini'.",
+        show360Link: true,
+        listenCue: "",
         audioUrl: "",
         audioEmbedUrl: "",
         caption: "",
@@ -140,6 +160,10 @@
         mediaType: "image",
         mediaSrc: "media/IMG_7136.jpg",
         text: "Filling up a cup by the window is a simple morning step. It marks the shift from resting in the room to getting ready for the campus day.",
+        contrast: "",
+        cutNote: "",
+        show360Link: false,
+        listenCue: "",
         audioUrl: "",
         audioEmbedUrl: "",
         caption: "",
@@ -151,6 +175,10 @@
         mediaType: "image",
         mediaSrc: "media/IMG_7137.jpg",
         text: "Stepping outside brings fresh air and open space. Moving past the parking area and walkways shows the change from a small room to the wider campus.",
+        contrast: "A 360° tour shows open buildings, while morning sound reveals how quiet or active the transition actually feels.",
+        cutNote: "",
+        show360Link: true,
+        listenCue: "Listen for how the morning outdoor air and footsteps open up compared to being indoors.",
         audioUrl: "[PASTE_PUBLIC_SOUNDCLOUD_LINK_1]",
         audioEmbedUrl: "",
         caption: "Recorded on [Date] at VinUni dorm/campus morning using [Device]; edited in [Software] (trimmed, leveled, faded).",
@@ -162,6 +190,10 @@
         mediaType: "image",
         mediaSrc: "media/IMG_7145.jpg",
         text: "Inside the academic buildings, things get busier. Students walk together, talk between classes, and hurry to their next room.",
+        contrast: "Expected calm study halls, but class transitions bring sudden bursts of movement and overlapping voices.",
+        cutNote: "Selected one clear corridor moment instead of stacking several similar hallway photos.",
+        show360Link: true,
+        listenCue: "",
         audioUrl: "",
         audioEmbedUrl: "",
         caption: "",
@@ -173,6 +205,10 @@
         mediaType: "image",
         mediaSrc: "media/IMG_7104_still.jpg",
         text: "Eating brings people together during the day. Grabbing food at The Little Kitchen is a break to eat, chat, and recharge before the next part of the schedule.",
+        contrast: "Food is a daily necessity, yet choosing what and where to eat can feel both familiar and unfamiliar when living abroad.",
+        cutNote: "",
+        show360Link: false,
+        listenCue: "Listen for the speaker's tone and what background sounds sit behind the conversation.",
         audioUrl: "[PASTE_PUBLIC_SOUNDCLOUD_LINK_2]",
         audioEmbedUrl: "",
         caption: "Recorded on [Date] at VinUni dining/campus space using [Device]; edited in [Software]. Credit: [Name or Anonymous].",
@@ -184,6 +220,10 @@
         mediaType: "image",
         mediaSrc: "media/IMG_20261127_202927.jpg",
         text: "At the Sports Complex, the focus shifts from studying to moving the body. Exercising gives a clear break from screens and schoolwork.",
+        contrast: "",
+        cutNote: "Trimmed extra gym clips down to one clear visual so the pace doesn't drag.",
+        show360Link: true,
+        listenCue: "",
         audioUrl: "",
         audioEmbedUrl: "",
         caption: "",
@@ -195,6 +235,10 @@
         mediaType: "video",
         mediaSrc: "media/VID_20261127_203422.mp4",
         text: "Riding the elevator and sitting in a quiet lounge shows the day slowing down. The campus feels quieter and calmer as evening sets in.",
+        contrast: "Expected evening to feel like a simple ending, yet quiet spaces often bring reflection on the whole day.",
+        cutNote: "",
+        show360Link: false,
+        listenCue: "Listen for the slower pace and quieter spaces as the day winds down.",
         audioUrl: "[PASTE_PUBLIC_SOUNDCLOUD_LINK_3]",
         audioEmbedUrl: "",
         caption: "Recorded on [Date] at VinUni using [Device]; edited in [Software]. Credit: [Name or Anonymous].",
@@ -206,6 +250,10 @@
         mediaType: "image",
         mediaSrc: "media/IMG_7147.jpg",
         text: "Over one day, campus life moves from busy routines to quieter moments of rest. Still, a map has limits: pins cannot show every feeling, memory, or private thought behind living far from home.",
+        contrast: "",
+        cutNote: "",
+        show360Link: false,
+        listenCue: "",
         audioUrl: "",
         audioEmbedUrl: "",
         caption: "",
@@ -275,6 +323,22 @@
         ? `<video src="${stop.mediaSrc}" controls playsinline></video>`
         : `<img src="${stop.mediaSrc}" alt="${stop.title}" />`;
 
+      const contrastHtml = stop.contrast
+        ? `<div class="contrast-box"><strong>Expectation vs. Reality:</strong> ${stop.contrast}</div>`
+        : "";
+
+      const cutNoteHtml = stop.cutNote
+        ? `<div class="cut-note"><strong>Editorial Choice:</strong> ${stop.cutNote}</div>`
+        : "";
+
+      const tourLinkHtml = stop.show360Link
+        ? `<div class="tour-link"><a href="https://vinuni.edu.vn/virtual-tour/index.html" target="_blank" rel="noopener noreferrer">Compare with VinUni 360° Tour ↗</a> (Credit: VinUniversity Virtual Tour)</div>`
+        : "";
+
+      const listenCueHtml = stop.listenCue
+        ? `<div class="listen-cue"><strong>Listen for:</strong> ${stop.listenCue}</div>`
+        : "";
+
       const hasEmbed = stop.audioEmbedUrl && !stop.audioEmbedUrl.startsWith("[");
       const hasLink = stop.audioUrl && !stop.audioUrl.startsWith("[");
 
@@ -292,12 +356,21 @@
         <h2>${stop.title}</h2>
         ${mediaHtml}
         <p>${stop.text}</p>
+        ${contrastHtml}
+        ${cutNoteHtml}
+        ${tourLinkHtml}
+        ${listenCueHtml}
         ${audioHtml}
         <div class="nav">
           <button onclick="renderStop(${(index - 1 + stops.length) % stops.length})">← Previous</button>
           <button onclick="renderStop(${(index + 1) % stops.length})">Next →</button>
         </div>
       `;
+    }
+
+    function jumpToStop(index) {
+      switchView("map");
+      renderStop(index);
     }
 
     function switchView(mode) {
