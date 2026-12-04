@@ -11,6 +11,8 @@
     header { padding: 12px 18px; background: #181c23; border-bottom: 1px solid #2a303c; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     header h1 { font-size: 1rem; font-weight: 600; }
     header p { font-size: 0.82rem; color: #9ca3af; }
+    .view-toggle { display: flex; gap: 8px; }
+    .view-toggle button.active { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
     .main { display: flex; flex: 1; min-height: 0; }
     #map { flex: 1.25; min-height: 280px; }
     .panel { flex: 1; max-width: 520px; overflow-y: auto; padding: 20px; background: #151920; border-left: 1px solid #2a303c; display: flex; flex-direction: column; gap: 14px; }
@@ -44,11 +46,41 @@
       color: #111317;
       transform: scale(1.12);
     }
+    .tour-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      background: #151920;
+      min-height: 0;
+    }
+    .tour-view.active {
+      display: flex;
+    }
+    .tour-bar {
+      padding: 10px 18px;
+      background: #1d232d;
+      border-bottom: 1px solid #2a303c;
+      font-size: 0.85rem;
+      color: #d1d5db;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tour-bar a { color: #93c5fd; }
+    .tour-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #0d0f13;
+    }
     @media (max-width: 820px) {
       body { height: auto; min-height: 100vh; }
-      .main { flex-direction: column; }
+      .main.active { flex-direction: column; }
       #map { height: 280px; flex: none; }
       .panel { max-width: none; border-left: none; border-top: 1px solid #2a303c; }
+      .tour-frame { min-height: 520px; }
     }
   </style>
 </head>
@@ -58,12 +90,35 @@
       <h1>One Day Between Home and Hanoi: An International Student at VinUni</h1>
       <p>Click pins or use Next/Previous to follow one day across campus.</p>
     </div>
+    <div class="view-toggle" role="tablist" aria-label="View switcher">
+      <button id="btnMapView" class="active" onclick="switchView('map')">Map View</button>
+      <button id="btnTourView" onclick="switchView('tour')">VinUni 360° Tour</button>
+    </div>
   </header>
 
-  <div class="main">
+  <div class="main active" id="mapView">
     <div id="map"></div>
     <aside class="panel" id="panel"></aside>
   </div>
+
+  <section class="tour-view" id="tourView" aria-label="VinUni 360 Virtual Tour">
+    <div class="tour-bar">
+      <span>
+        360° media credit: <strong>VinUniversity Virtual Tour</strong> —
+        <a href="https://vinuni.edu.vn/virtual-tour/index.html" target="_blank" rel="noopener noreferrer">
+          Open in new tab if blocked in frame ↗
+        </a>
+      </span>
+      <button onclick="switchView('map')">← Back to Story Map</button>
+    </div>
+    <iframe
+      class="tour-frame"
+      src="https://vinuni.edu.vn/virtual-tour/index.html"
+      title="VinUniversity 360 Virtual Tour"
+      loading="lazy"
+      allowfullscreen>
+    </iframe>
+  </section>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -243,6 +298,18 @@
           <button onclick="renderStop(${(index + 1) % stops.length})">Next →</button>
         </div>
       `;
+    }
+
+    function switchView(mode) {
+      const isTour = mode === "tour";
+      document.getElementById("mapView").classList.toggle("active", !isTour);
+      document.getElementById("tourView").classList.toggle("active", isTour);
+      document.getElementById("btnMapView").classList.toggle("active", !isTour);
+      document.getElementById("btnTourView").classList.toggle("active", isTour);
+
+      if (!isTour) {
+        setTimeout(() => map.invalidateSize(), 50);
+      }
     }
 
     renderStop(0);
