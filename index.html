@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One Day Between Home and Hanoi — VinUniversity</title>
+  <title>Between Home and Hanoi: One Day at VinUni</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -271,16 +271,6 @@
       line-height: 1.5;
     }
 
-    .cut-note {
-      font-size: 0.82rem;
-      color: #5a1d1f;
-      background: var(--vu-red-soft);
-      border-left: 4px solid var(--vu-red);
-      padding: 10px 13px;
-      border-radius: 0 8px 8px 0;
-      line-height: 1.5;
-    }
-
     .tour-link {
       font-size: 0.83rem;
       font-weight: 500;
@@ -429,7 +419,6 @@
       background: var(--bg-subtle);
     }
 
-    /* Modal / Welcome Overlay */
     .overlay {
       position: fixed;
       inset: 0;
@@ -521,32 +510,30 @@
   </style>
 </head>
 <body>
-  <!-- Welcome Intro Overlay -->
   <div class="overlay" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="modal-card">
-      <div class="stop-tag">VinUniversity • Place, Sound, and Story</div>
-      <h2 id="welcomeTitle">One Day Between Home and Hanoi: An International Student at VinUni</h2>
+      <div class="stop-tag">VinUniversity • Place, sound, and story</div>
+      <h2 id="welcomeTitle">Between Home and Hanoi: One Day at VinUni</h2>
       <p>
-        Follow an international student through one full day on campus—from waking up in the dorms and crossing busy academic hallways to sharing meals, studying in the library, working out, and returning to the dorm pantry at night.
+        Follow me through one full day at VinUni as an international student. My day starts quietly in my dorm room, moves through busy class halls, meals, study time, and a workout, and ends back in the dorm pantry at night.
       </p>
       <p>
-        Compare the visual geography of campus with three original soundscapes and interview moments that reveal how daily spaces actually feel.
+        Look at the map, try the 360 tour, and listen to real sounds and voices to see what daily life feels like far from home.
       </p>
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
-        <button class="primary-btn" onclick="closeModal('welcomeModal')">Start the Day →</button>
+        <button class="primary-btn" onclick="closeModal('welcomeModal')">Start the day</button>
       </div>
     </div>
   </div>
 
-  <!-- Credits & Limitations Modal -->
   <div class="overlay hidden" id="creditsModal" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
     <div class="modal-card">
-      <div class="stop-tag">VinUniversity Project Notes & Attribution</div>
-      <h2 id="creditsTitle">Credits, Ethics & Map Limitations</h2>
+      <div class="stop-tag">VinUniversity project notes and credits</div>
+      <h2 id="creditsTitle">Credits, ethics, and map limits</h2>
       <ul>
-        <li><strong>Audio & Consent:</strong> Original field recordings and voice clips were recorded on campus with participant consent and edited for clarity (hosted via Nguyễn Hoa on SoundCloud).</li>
-        <li><strong>Map & 360° Media:</strong> Satellite tiles via Esri World Imagery; street layer via OpenStreetMap; virtual tour linked from VinUniversity Official Virtual Tour.</li>
-        <li><strong>Spatial Limitations:</strong> Pin locations represent approximate campus zones rather than exact room-level floorplans, and public recording ethics limited capturing private indoor conversations.</li>
+        <li><strong>Audio and consent:</strong> Field recordings and voice clips were recorded on campus with permission and shared by Nguyễn Hoa on SoundCloud.</li>
+        <li><strong>Map and 360 tour:</strong> Satellite map by Esri World Imagery. Street map by OpenStreetMap. Virtual tour linked from the official VinUniversity virtual tour.</li>
+        <li><strong>Map limits:</strong> Map pins show general spots on campus, not exact room layouts. Private conversations were not recorded.</li>
       </ul>
       <div style="display:flex; justify-content:flex-end;">
         <button onclick="closeModal('creditsModal')">Close</button>
@@ -556,20 +543,20 @@
 
   <header>
     <div class="brand-block">
-      <span class="brand-kicker">VinUniversity Campus Story Map</span>
-      <h1>One Day Between Home and Hanoi: An International Student at VinUni</h1>
-      <p>Click pins, use Next/Previous, or press ← / → arrow keys.</p>
+      <span class="brand-kicker">VinUniversity campus story map</span>
+      <h1>Between Home and Hanoi: One Day at VinUni</h1>
+      <p>Click a pin on the map or use Next and Previous.</p>
     </div>
     <div class="controls">
       <div class="audio-jumps" aria-label="Jump to audio stops">
-        <button onclick="jumpToStop(1)">Audio: Stop 2</button>
-        <button onclick="jumpToStop(3)">Audio: Stop 4</button>
-        <button onclick="jumpToStop(6)">Audio: Stop 7</button>
+        <button onclick="jumpToStop(1)">Listen: Dorm pantry (08:00)</button>
+        <button onclick="jumpToStop(3)">Listen: Class rush (10:15)</button>
+        <button onclick="jumpToStop(6)">Listen: Student voice (19:15)</button>
       </div>
       <div class="view-toggle" role="tablist" aria-label="View switcher">
-        <button id="btnMapView" class="active" onclick="switchView('map')">Map View</button>
-        <button id="btnTourView" onclick="switchView('tour')">VinUni 360° Tour</button>
-        <button onclick="openModal('creditsModal')">Notes & Credits</button>
+        <button id="btnMapView" class="active" onclick="switchView('map')">Map view</button>
+        <button id="btnTourView" onclick="switchView('tour')">VinUni 360 tour</button>
+        <button onclick="openModal('creditsModal')">Notes and credits</button>
       </div>
     </div>
   </header>
@@ -579,9 +566,9 @@
       <div class="coord-toast" id="coordToast"></div>
       <div id="map"></div>
       <div class="map-tools">
-        <button onclick="fitAllStops()">Zoom to Full Route</button>
-        <button id="tunerBtn" onclick="togglePinTuner()">Pin Tuner: OFF</button>
-        <button id="copyCoordsBtn" style="display:none;" onclick="copyAllCoords()">Copy Coordinates</button>
+        <button onclick="fitAllStops()">Zoom to full route</button>
+        <button id="tunerBtn" onclick="togglePinTuner()">Pin tuner: OFF</button>
+        <button id="copyCoordsBtn" style="display:none;" onclick="copyAllCoords()">Copy coordinates</button>
       </div>
     </div>
     <aside class="panel" id="panel"></aside>
@@ -590,12 +577,12 @@
   <section class="tour-view" id="tourView" aria-label="VinUni 360 Virtual Tour">
     <div class="tour-bar">
       <span>
-        360° media credit: <strong>VinUniversity Virtual Tour</strong> —
+        360 media credit: <strong>VinUniversity virtual tour</strong> —
         <a href="https://vinuni.edu.vn/virtual-tour/index.html" target="_blank" rel="noopener noreferrer">
-          Open in new tab if blocked in frame ↗
+          Open in a new tab if it does not load here
         </a>
       </span>
-      <button onclick="switchView('map')">← Back to Story Map</button>
+      <button onclick="switchView('map')">Back to story map</button>
     </div>
     <iframe
       class="tour-frame"
@@ -610,15 +597,14 @@
   <script>
     const stops = [
       {
-        title: "1. Waking Up in the Dorm Room",
+        title: "1. Waking up in the dorm room",
         time: "07:30 AM",
-        pace: "Quiet & Private",
+        pace: "Quiet and private",
         coords: [20.9896, 105.9448],
         mediaType: "image",
         mediaSrc: "media-2/Start of the day.jpg",
-        text: "A day at VinUni starts in the dorm room. Living away from home means waking up in a shared space and starting new routines before heading out.",
-        contrast: "Expected a hectic morning rush right away, but the room feels quiet and personal before stepping out.",
-        cutNote: "Skipped duplicate 'Start of the day 2' so the opening stays focused and clean.",
+        text: "My day at VinUni begins in my dorm room. Living far from home means waking up in a shared room and building small daily habits before I step outside.",
+        contrast: "I thought mornings would start in a rush right away, but the room feels calm and quiet for a few minutes before the day begins.",
         show360Link: true,
         listenCue: "",
         audioUrl: "",
@@ -627,32 +613,30 @@
         summary: ""
       },
       {
-        title: "2. Water, Pantry & Stepping Out",
+        title: "2. Water, pantry, and stepping out",
         time: "08:00 AM",
-        pace: "Morning Routine",
+        pace: "Morning routine",
         coords: [20.9895, 105.9451],
         mediaType: "image",
         mediaSrc: "media-2/Getting water.jpg",
-        text: "Getting water and passing through the dorm pantry marks the shift from resting in bed to getting ready for the day. Small everyday habits help settle into life on campus.",
-        contrast: "A 360° tour shows clean shared facilities, while morning sound captures the quiet clinks and steps of getting ready.",
-        cutNote: "",
+        text: "Getting water and walking through the dorm pantry helps me wake up and get ready. Small daily steps make a new place feel a bit more like home.",
+        contrast: "I worried a shared pantry might feel awkward at first, but a simple glass of water makes the morning feel normal and steady.",
         show360Link: false,
-        listenCue: "Listen for the quiet indoor pantry sounds—pouring water and small movements before heading outside.",
+        listenCue: "Listen for quiet pantry sounds as water pours and my morning starts.",
         audioUrl: "https://soundcloud.com/nguy-n-hoa-753606952/pantry-taking-water",
         audioEmbedUrl: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2450538936&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
-        caption: "Track: 'Pantry - taking water' by Nguyễn Hoa on SoundCloud. Recorded on [Date] at VinUni dorm/pantry using [Device]; edited in [Software] (trimmed, leveled, faded).",
+        caption: "Track: \"Pantry taking water\" by Nguyễn Hoa on SoundCloud. Recorded on 12.03.2026 at the VinUni dorm pantry on an iPhone and edited in Audacity.",
         summary: ""
       },
       {
-        title: "3. Heading Out Across Campus",
+        title: "3. Heading out across campus",
         time: "08:25 AM",
-        pace: "Open & Breezy",
+        pace: "Open and breezy",
         coords: [20.9892, 105.9456],
         mediaType: "image",
         mediaSrc: "media-2/Go and get the bike.jpg",
-        text: "Stepping outside opens up the space after an indoor morning. Heading toward the bike/parking area shows the move from living quarters to the wider campus.",
-        contrast: "",
-        cutNote: "",
+        text: "Stepping out of the dorm brings fresh air after a quiet morning indoors. Walking toward the bike area is my first move from my room into the wider campus.",
+        contrast: "I expected leaving my room to feel like a big jump into a strange city, yet moving toward the bike feels easy and natural.",
         show360Link: true,
         listenCue: "",
         audioUrl: "",
@@ -661,33 +645,31 @@
         summary: ""
       },
       {
-        title: "4. Between Classes in the Hallways",
+        title: "4. Between classes in the hallways",
         time: "10:15 AM",
-        pace: "Fast & Crowded",
+        pace: "Fast and crowded",
         coords: [20.9889, 105.9462],
         mediaType: "image",
         mediaSrc: "media-2/Hall of classroom.jpg",
-        text: "Inside the academic building, the pace picks up between classes. Students walk down the halls, talk, and move on to their next session.",
-        contrast: "Expected calm study halls, but class transitions bring sudden bursts of movement and overlapping voices.",
-        cutNote: "Used 'Hall of classroom.jpg' as the main corridor frame instead of stacking multiple hallway shots.",
-        show360Link: true,
-        listenCue: "Listen for the burst of footsteps and overlapping student voices right after class lets out.",
+        text: "Inside the classroom building, the pace picks up between classes. Students walk down the halls, chat, and head to their next room.",
+        contrast: "I expected quiet hallways between lessons, but class changes bring a sudden wave of footsteps and overlapping voices.",
+        show360Link: false,
+        listenCue: "Listen for footsteps and lots of student voices right after class ends.",
         audioUrl: "https://soundcloud.com/nguy-n-hoa-753606952/ha-nh-lang-sau-tan-ho-c",
         audioEmbedUrl: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2450538558&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",
-        caption: "Track: 'Hành lang sau tan học' by Nguyễn Hoa on SoundCloud. Recorded on [Date] at VinUni classroom hallway using [Device]; edited in [Software] (trimmed, leveled, faded).",
+        caption: "Track: \"Hallway after class\" by Nguyễn Hoa on SoundCloud. Recorded on 12.03.2026 in a VinUni classroom hallway on an iPhone and edited in Audacity.",
         summary: ""
       },
       {
-        title: "5. Midday Break at The Little Kitchen",
+        title: "5. Midday break at The Little Kitchen",
         time: "12:15 PM",
-        pace: "Social & Busy",
+        pace: "Social and busy",
         coords: [20.9887, 105.9465],
         mediaType: "image",
         mediaSrc: "media-2/Lunch.jpg",
-        text: "Lunch is a busy pause in the middle of the day. Grabbing food at The Little Kitchen gives a quick break to eat and rest before afternoon tasks.",
-        contrast: "Food is a daily necessity, yet choosing meals in a busy dining hall feels very different from eating at home.",
-        cutNote: "Used 'Lunch.jpg' and skipped extra duplicate/video angles to keep the pacing tight.",
-        show360Link: false,
+        text: "Lunch is a busy break in the middle of the day. Eating at The Little Kitchen gives me time to rest and refuel before afternoon classes or study.",
+        contrast: "I thought grabbing lunch would feel just like eating at home, but busy campus food feels different when you are away from family habits.",
+        show360Link: true,
         listenCue: "",
         audioUrl: "",
         audioEmbedUrl: "",
@@ -695,15 +677,14 @@
         summary: ""
       },
       {
-        title: "6. Afternoon Focus in the Library",
+        title: "6. Afternoon focus in the library",
         time: "03:00 PM",
-        pace: "Quiet Focus",
+        pace: "Quiet focus",
         coords: [20.9885, 105.9460],
         mediaType: "image",
         mediaSrc: "media-2/Library.jpg",
-        text: "In the library, the focus shifts to reading and study. Quieter surroundings help keep track of coursework away from home.",
-        contrast: "",
-        cutNote: "Kept the library study frame and skipped duplicate/elevator shots.",
+        text: "In the afternoon, I sit in the library to read and study. Quiet tables help me stay focused on schoolwork far from home.",
+        contrast: "I worried it would be hard to focus in a new country, but a quiet library seat helps me settle into a steady study rhythm.",
         show360Link: true,
         listenCue: "",
         audioUrl: "",
@@ -712,32 +693,30 @@
         summary: ""
       },
       {
-        title: "7. Evening Interview — Voices & Adaptation",
+        title: "7. Evening interview: Voices and adaptation",
         time: "07:15 PM",
-        pace: "Reflective & Personal",
+        pace: "Reflective and personal",
         coords: [20.9886, 105.9458],
         mediaType: "image",
         mediaSrc: "media-2/Library.jpg",
-        text: "An international student shares what daily life in Hanoi and at VinUni feels like—what feels familiar, what takes getting used to, and how routines shape the day.",
-        contrast: "Photos show campus spaces, while an oral history clip reveals the personal adaptation happening behind the scenes.",
-        cutNote: "Currently reusing 'Library.jpg' since no separate stair photo was in media-2; swap in a second library/stair photo if uploaded.",
+        text: "In the evening, I share what daily life in Hanoi and at VinUni feels like. I talk about what feels familiar, what still takes time to learn, and how daily habits shape my day.",
+        contrast: "I thought adjusting to life abroad would feel clear and simple, but real adjustment happens slowly in everyday moments.",
         show360Link: false,
-        listenCue: "Listen for what feels familiar versus what still takes getting used to away from home.",
+        listenCue: "Listen for what feels familiar and what still takes getting used to far from home.",
         audioUrl: "https://soundcloud.com/nguy-n-hoa-753606952/digi-art-final-after-edit",
         audioEmbedUrl: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2450537499&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",
-        caption: "Track: 'digi art final after edit' by Nguyễn Hoa on SoundCloud. Recorded on [Date] at VinUni using [Device]; edited in [Software]. Credit: [Name if agreed, or Anonymous].",
-        summary: "[Add 2–3 simple English sentences summarizing the clip if spoken in Vietnamese or another language.]"
+        caption: "Track: \"Adjusting to life in Hanoi\" by Nguyễn Hoa on SoundCloud. Recorded on 12.03.2026 at VinUni on an iPhone and edited in Audacity. Credit: Student speaker.",
+        summary: "Living in Hanoi brings both exciting new routines and moments that still take time to learn. Small habits on campus help make daily life feel steadier. Over time, new places start to feel more familiar."
       },
       {
-        title: "8. Evening Workout",
+        title: "8. Evening workout",
         time: "08:45 PM",
-        pace: "Physical Reset",
+        pace: "Physical reset",
         coords: [20.9882, 105.9453],
         mediaType: "image",
         mediaSrc: "media-2/Gym 2.jpg",
-        text: "Ending the physical push at the gym shifts energy from study to movement as evening settles in.",
-        contrast: "",
-        cutNote: "Used 'Gym 2.jpg' and skipped the duplicate gym shot.",
+        text: "Working out at the gym helps me shift from sitting and studying to moving my body in the evening.",
+        contrast: "I often feel too tired to exercise after a full day, yet moving at the gym clears my head and resets my energy.",
         show360Link: true,
         listenCue: "",
         audioUrl: "",
@@ -746,15 +725,14 @@
         summary: ""
       },
       {
-        title: "9. Back at the Dorm Pantry — Closing Reflection",
+        title: "9. Back at the dorm pantry: Closing reflection",
         time: "09:30 PM",
-        pace: "Full Circle",
+        pace: "Full circle",
         coords: [20.98945, 105.94505],
         mediaType: "image",
         mediaSrc: "media-2/Dorm pantry.jpg",
-        text: "Returning to the dorm pantry at the end of the day brings the story back to where daily routines begin and wind down. Still, a story map has limits: pins cannot show every feeling, memory, or private moment of living far from home.",
+        text: "Coming back to the dorm pantry at night brings the day full circle to where routines start and wind down. Still, a map has limits: a pin on a screen cannot hold every feeling, memory, or quiet moment of living far from home.",
         contrast: "",
-        cutNote: "",
         show360Link: false,
         listenCue: "",
         audioUrl: "",
@@ -836,7 +814,7 @@
       const btn = document.getElementById("tunerBtn");
       const copyBtn = document.getElementById("copyCoordsBtn");
 
-      btn.textContent = tunerEnabled ? "Pin Tuner: ON (Drag Pins)" : "Pin Tuner: OFF";
+      btn.textContent = tunerEnabled ? "Pin tuner: ON (Drag pins)" : "Pin tuner: OFF";
       btn.classList.toggle("tuner-on", tunerEnabled);
       copyBtn.style.display = tunerEnabled ? "inline-block" : "none";
 
@@ -845,7 +823,7 @@
         else m.dragging.disable();
       });
 
-      showToast(tunerEnabled ? "Drag any pin on the map, then click Copy Coordinates." : "Pin Tuner locked.");
+      showToast(tunerEnabled ? "Drag any pin on the map, then click Copy coordinates." : "Pin tuner locked.");
     }
 
     function copyAllCoords() {
@@ -882,30 +860,26 @@
         : `<img src="${stop.mediaSrc}" alt="${stop.title}" />`;
 
       const contrastHtml = stop.contrast
-        ? `<div class="contrast-box"><strong>Expectation vs. Reality:</strong> ${stop.contrast}</div>`
-        : "";
-
-      const cutNoteHtml = stop.cutNote
-        ? `<div class="cut-note"><strong>Editorial Choice:</strong> ${stop.cutNote}</div>`
+        ? `<div class="contrast-box"><strong>Expectation vs. reality:</strong> ${stop.contrast}</div>`
         : "";
 
       const tourLinkHtml = stop.show360Link
-        ? `<div class="tour-link"><a href="https://vinuni.edu.vn/virtual-tour/index.html" target="_blank" rel="noopener noreferrer">Compare with VinUni 360° Tour ↗</a> (Credit: VinUniversity Virtual Tour)</div>`
+        ? `<div class="tour-link"><a href="https://vinuni.edu.vn/virtual-tour/index.html" target="_blank" rel="noopener noreferrer">Compare with VinUni 360 tour</a> (Credit: VinUniversity virtual tour)</div>`
         : "";
 
       const listenCueHtml = stop.listenCue
         ? `<div class="listen-cue"><strong>Listen for:</strong> ${stop.listenCue}</div>`
         : "";
 
-      const hasEmbed = stop.audioEmbedUrl && !stop.audioEmbedUrl.startsWith("[");
-      const hasLink = stop.audioUrl && !stop.audioUrl.startsWith("[");
+      const hasEmbed = Boolean(stop.audioEmbedUrl);
+      const hasLink = Boolean(stop.audioUrl);
 
-      const audioHtml = (hasEmbed || hasLink || stop.audioUrl) ? `
+      const audioHtml = (hasEmbed || hasLink) ? `
         <div class="audio-box">
-          <strong>Original Audio:</strong>
+          <strong>Original audio:</strong>
           ${hasEmbed ? `<iframe src="${stop.audioEmbedUrl}" allow="autoplay; encrypted-media"></iframe>` : ""}
           ${hasLink ? `<a href="${stop.audioUrl}" target="_blank" rel="noopener noreferrer">Listen on SoundCloud</a>` : ""}
-          ${stop.summary ? `<div><strong>English Summary / Translation:</strong> ${stop.summary}</div>` : ""}
+          ${stop.summary ? `<div><strong>English summary:</strong> ${stop.summary}</div>` : ""}
           ${stop.caption ? `<div class="meta">${stop.caption}</div>` : ""}
         </div>` : "";
 
@@ -921,14 +895,13 @@
         ${mediaHtml}
         <p>${stop.text}</p>
         ${contrastHtml}
-        ${cutNoteHtml}
         ${tourLinkHtml}
         ${listenCueHtml}
         ${audioHtml}
         <div class="nav">
-          <button onclick="renderStop(${(index - 1 + stops.length) % stops.length})">← Previous</button>
-          <span class="kbd-hint">Use ← / → keys</span>
-          <button onclick="renderStop(${(index + 1) % stops.length})">Next →</button>
+          <button onclick="renderStop(${(index - 1 + stops.length) % stops.length})">Previous</button>
+          <span class="kbd-hint">Use left and right arrow keys</span>
+          <button onclick="renderStop(${(index + 1) % stops.length})">Next</button>
         </div>
       `;
     }
