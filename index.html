@@ -137,9 +137,27 @@
       left: 16px;
       z-index: 800;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100% - 32px);
+    }
+
+    .map-tools-row {
+      display: flex;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
+    }
+
+    .map-note {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      line-height: 1.4;
+      padding: 6px 10px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(18, 32, 56, 0.12);
     }
 
     .map-tools button {
@@ -533,7 +551,7 @@
       <ul>
         <li><strong>Audio and consent:</strong> Field recordings and voice clips were recorded on campus with permission and shared by Nguyễn Hoa on SoundCloud.</li>
         <li><strong>Map and 360 tour:</strong> Satellite map by Esri World Imagery. Street map by OpenStreetMap. Virtual tour linked from the official VinUniversity virtual tour.</li>
-        <li><strong>Map limits:</strong> Map pins show general spots on campus, not exact room layouts. Private conversations were not recorded.</li>
+        <li><strong>Map limits:</strong> The base map is not updated with the newest constructions, so all points refer to locations roughly rather than exact current layouts or room floorplans. Private conversations were not recorded.</li>
       </ul>
       <div style="display:flex; justify-content:flex-end;">
         <button onclick="closeModal('creditsModal')">Close</button>
@@ -569,9 +587,12 @@
       <div class="coord-toast" id="coordToast"></div>
       <div id="map"></div>
       <div class="map-tools">
-        <button onclick="fitAllStops()">Zoom to full route</button>
-        <button id="tunerBtn" onclick="togglePinTuner()">Pin tuner: OFF</button>
-        <button id="copyCoordsBtn" style="display:none;" onclick="copyAllCoords()">Copy coordinates</button>
+        <div class="map-tools-row">
+          <button onclick="fitAllStops()">Zoom to full route</button>
+          <button id="tunerBtn" onclick="togglePinTuner()">Pin tuner: OFF</button>
+          <button id="copyCoordsBtn" style="display:none;" onclick="copyAllCoords()">Copy coordinates</button>
+        </div>
+        <div class="map-note">Note: The map is not updated with the newest constructions, so all points refer to locations roughly.</div>
       </div>
     </div>
     <aside class="panel" id="panel"></aside>
@@ -599,11 +620,12 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const stops = [
+      // 1. Waking up in the dorm room
       {
         title: "1. Waking up in the dorm room",
         time: "07:30 AM",
         pace: "Quiet and private",
-        coords: [20.9896, 105.9448],
+        coords: [20.988578, 105.948645],
         mediaType: "image",
         mediaSrc: "media-2/Start of the day.jpg",
         text: "My day at VinUni begins in my dorm room. Living far from home means waking up in a shared room and building small daily habits before I step outside.",
@@ -615,11 +637,12 @@
         caption: "Track: \"Dorm - morning\" by Nguyễn Hoa on SoundCloud. Morning prep sound at the VinUni dorm.",
         summary: ""
       },
+      // 2. Water, pantry, and stepping out
       {
         title: "2. Water, pantry, and stepping out",
         time: "08:00 AM",
         pace: "Morning routine",
-        coords: [20.9895, 105.9451],
+        coords: [20.988859, 105.948114],
         mediaType: "image",
         mediaSrc: "media-2/Getting water.jpg",
         text: "Getting water and walking through the dorm pantry helps me wake up and get ready. Small daily steps make a new place feel a bit more like home.",
@@ -631,11 +654,12 @@
         caption: "Track: \"Pantry taking water\" by Nguyễn Hoa on SoundCloud. Recorded on 12.03.2026 at the VinUni dorm pantry on an iPhone and edited in Audacity.",
         summary: ""
       },
+      // 3. Heading out across campus
       {
         title: "3. Heading out across campus",
         time: "08:25 AM",
         pace: "Open and breezy",
-        coords: [20.9892, 105.9456],
+        coords: [20.989349, 105.948774],
         mediaType: "image",
         mediaSrc: "media-2/Go and get the bike.jpg",
         text: "Stepping out of the dorm brings fresh air after a quiet morning indoors. Walking toward the bike area is my first move from my room into the wider campus.",
@@ -647,11 +671,12 @@
         caption: "Track: \"VinUniversity\" by Nguyễn Hoa on SoundCloud. Walking out of the building toward the parking lot (door opening and birds chirping).",
         summary: ""
       },
+      // 4. Between classes in the hallways
       {
         title: "4. Between classes in the hallways",
         time: "10:15 AM",
         pace: "Fast and crowded",
-        coords: [20.9889, 105.9462],
+        coords: [20.989314, 105.944284],
         mediaType: "image",
         mediaSrc: "media-2/Hall of classroom.jpg",
         text: "Inside the classroom building, the pace picks up between classes. Students walk down the halls, chat, and head to their next room.",
@@ -663,11 +688,12 @@
         caption: "Track: \"Hallway after class\" by Nguyễn Hoa on SoundCloud. Recorded on 12.03.2026 in a VinUni classroom hallway on an iPhone and edited in Audacity.",
         summary: ""
       },
+      // 5. Midday break at The Little Kitchen
       {
         title: "5. Midday break at The Little Kitchen",
         time: "12:15 PM",
         pace: "Social and busy",
-        coords: [20.9887, 105.9465],
+        coords: [20.988673, 105.945325],
         mediaType: "image",
         mediaSrc: "media-2/Lunch.jpg",
         text: "Lunch is a busy break in the middle of the day. Eating at The Little Kitchen gives me time to rest and refuel before afternoon classes or study.",
@@ -679,11 +705,12 @@
         caption: "",
         summary: ""
       },
+      // 6. Afternoon focus in the library
       {
         title: "6. Afternoon focus in the library",
         time: "03:00 PM",
         pace: "Quiet focus",
-        coords: [20.9885, 105.9460],
+        coords: [20.988949, 105.94474],
         mediaType: "image",
         mediaSrc: "media-2/Library.jpg",
         text: "In the afternoon, I sit in the library to read and study. Quiet tables help me stay focused on schoolwork far from home.",
@@ -695,11 +722,12 @@
         caption: "",
         summary: ""
       },
+      // 7. Evening interview: Voices and adaptation
       {
         title: "7. Evening interview: Voices and adaptation",
         time: "07:15 PM",
         pace: "Reflective and personal",
-        coords: [20.9886, 105.9458],
+        coords: [20.988849, 105.944933],
         mediaType: "image",
         mediaSrc: "media-2/Library.jpg",
         text: "In the evening, I talk with Harry in the library about his marketing group project and how students choose places to study and hang out near campus. His group picked a nearby cafe called Tracy after asking friends what matters most—easy ways to get there by bus, bike, or foot, late hours for studying, and prices that feel fair compared to pricier spots in Ocean Park.",
@@ -711,11 +739,12 @@
         caption: "Track: \"Evening chat with Harry in the library\" by Nguyễn Hoa on SoundCloud. Recorded on 12.03.2026 at VinUni Library on an iPhone and edited in Audacity. Credit: Harry.",
         summary: "Harry is working on a marketing group presentation about why students visit a nearby cafe called Tracy. Students choose it because it is easy to reach by bus, bike, or walking, stays open late for study, and has reasonable prices compared to pricier places in Ocean Park. After finishing his slides, Harry is resting his mind by reading a book in the quiet library."
       },
+      // 8. Evening workout
       {
         title: "8. Evening workout",
         time: "08:45 PM",
         pace: "Physical reset",
-        coords: [20.9882, 105.9453],
+        coords: [20.9894, 105.947363],
         mediaType: "image",
         mediaSrc: "media-2/Gym 2.jpg",
         text: "Working out at the gym helps me shift from sitting and studying to moving my body in the evening.",
@@ -723,15 +752,16 @@
         show360Link: true,
         listenCue: "Listen just outside the gym for a bike passing through the evening air.",
         audioUrl: "https://soundcloud.com/nguy-n-hoa-753606952/11-27-2026-20-31",
-        audioEmbedUrl: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2450534139&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",
+        audioEmbedUrl: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2450534139&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
         caption: "Track: \"11-27-2026 20.31\" by Nguyễn Hoa on SoundCloud. Recorded just outside the gym on Nov 27, 2026 around 20:31 with a bike passing by.",
         summary: ""
       },
+      // 9. Back at the dorm pantry: Closing reflection
       {
         title: "9. Back at the dorm pantry: Closing reflection",
         time: "09:30 PM",
         pace: "Full circle",
-        coords: [20.98945, 105.94505],
+        coords: [20.988839, 105.948849],
         mediaType: "image",
         mediaSrc: "media-2/Dorm pantry.jpg",
         text: "Coming back to the dorm pantry at night brings the day full circle to where routines start and wind down. Still, a map has limits: a pin on a screen cannot hold every feeling, memory, or quiet moment of living far from home.",
